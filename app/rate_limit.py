@@ -5,10 +5,7 @@ from app import models, oauth2
 def limit_requests(current_user: models.User = Depends(oauth2.get_current_user)):
     # Make a unique key for this user
     redis_key = f"rate_limit:user:{current_user.id}"
-    
-    # Tell Redis to add +1 to their count
-    # (If it's their first time, Redis starts the count at 1)
-    request_count = r.incr(redis_key)
+    request_count = r.incr(redis_key) # Tell Redis to add +1 to their count
     
     # If this is their FIRST request, set a timer to reset the count after 60 seconds
     if request_count == 1:
